@@ -5,112 +5,110 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سمو جروب | مصاعد · تكييف · منازل ذكية</title>
 <meta name="description" content="سمو جروب SMOU Group — توريد وتركيب وصيانة المصاعد وأنظمة التكييف وأنظمة المنازل والمباني الذكية في الإمارات.">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://portal.smougroup.com/logo.png">
 <style>
-:root{--navy:#0b1b33;--navy2:#13294b;--gold:#c9a24b;--gold2:#e6c87a;--blue:#3b82c4;--bg:#f5f6f8;--card:#fff;--text:#1d2736;--muted:#667085;--line:#e4e7ec}
+:root{--void:#04070d;--navy:#0b1c30;--panel:#0e2138;--sky:#8fd6ff;--sky-soft:#cdeeff;--sky-deep:#3d8fd0;--brass:#cda86a;--brass-bright:#f3ddac;--text:#eef4fb;--muted:rgba(238,244,251,.68);--border:rgba(205,168,106,.2);--border-sky:rgba(143,214,255,.22);--shadow:0 18px 45px rgba(0,0,10,.42);--mono:"JetBrains Mono",monospace;--head:Cairo,Tajawal,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img,svg{max-width:100%}
-.wrap{width:min(1160px,92%);margin-inline:auto}
-header{position:fixed;inset-inline:0;top:0;z-index:50;background:rgba(11,27,51,.88);backdrop-filter:blur(10px);color:#fff;transition:box-shadow .3s}
-header.s{box-shadow:0 6px 24px rgba(0,0,0,.25)}
-.bar{display:flex;align-items:center;gap:16px;height:72px}
-.logo{font-weight:800;font-size:22px;letter-spacing:.5px;white-space:nowrap}
-.logo b{color:var(--gold)}
-nav{display:flex;gap:4px;margin-inline-start:auto}
-nav a{padding:8px 10px;font-size:15px;border-bottom:2px solid transparent;transition:.25s}
-nav a:hover,nav a.on{color:var(--gold2);border-color:var(--gold)}
-.ib{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+body{font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;color:var(--text);line-height:1.75;overflow-x:hidden;min-height:100vh;background:radial-gradient(circle at 50% 0,rgba(205,168,106,.07),transparent 40%),linear-gradient(180deg,#03060c,#0a1728 52%,#050c18) fixed,#03060c}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+h1,h2,h3,h4,.logo{font-family:var(--head)}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+header{position:fixed;inset-inline:0;top:0;z-index:50;background:rgba(5,10,19,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+header.s{box-shadow:var(--shadow)}
+.bar{display:flex;align-items:center;gap:12px;height:70px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;white-space:nowrap}
+.logo img{width:40px;height:40px;object-fit:contain}
+.floor{font:700 12px var(--mono);color:var(--brass-bright);border:1px solid var(--border);border-radius:30px;padding:3px 10px;background:rgba(255,255,255,.04);white-space:nowrap}
+.floor:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--sky);margin-inline-end:6px}
+nav{display:flex;gap:2px;margin-inline-start:auto}
+nav a{padding:6px 8px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;transition:color .22s,border-color .22s}
+nav a:hover,nav a.on{color:var(--brass-bright);border-color:var(--brass)}
+.ib{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:5px 11px;cursor:pointer;font:inherit}
 #burger{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 24px;cursor:pointer;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(201,162,75,.4)}
-.btn.o{background:none;border:1.5px solid currentColor;color:inherit}
-.btn.sm{padding:6px 12px;font-size:14px}
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#1d3f6e);overflow:hidden;padding:110px 0 60px}
-.hero:before{content:"";position:absolute;inset:-50%;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:54px 54px;animation:grid 22s linear infinite}
-@keyframes grid{to{transform:translate(54px,54px)}}
-.hg{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-h1{font-size:clamp(32px,5vw,56px);line-height:1.3;font-weight:800}
-h1 em{font-style:normal;color:var(--gold2)}
-.hero p{font-size:18px;opacity:.85;margin:18px 0 28px;max-width:560px}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.hg>*{animation:up .9s both}.hg>*+*{animation-delay:.2s}
-@keyframes up{from{opacity:0;transform:translateY(34px)}}
-.page-hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:130px 0 56px}
-.page-hero .hg>p{margin:0}
-section{padding:76px 0}
-section.alt{background:#fff}
-section.dark{background:var(--navy);color:#fff}
-h2{font-size:clamp(25px,3.4vw,36px);text-align:center;font-weight:800;line-height:1.4}
-h2:after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--gold);margin:12px auto 36px}
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
-.card{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
-.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(11,27,51,.14);border-color:var(--gold)}
-.card .in{padding:22px}
-.card h3{font-size:19px;margin-bottom:6px}
-.card p{color:var(--muted);font-size:15px}
-.art{aspect-ratio:16/10;background:linear-gradient(160deg,var(--navy),#24497a);display:grid;place-items:center;position:relative;overflow:hidden}
-.art>svg{height:88%;width:auto}
-.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .art>img{transform:scale(1.08)}
-.art-lg{border-radius:20px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);aspect-ratio:1}
-.tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);color:var(--navy);border-radius:6px;font-size:12px;font-weight:700;padding:2px 10px;z-index:2}
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
-.chip{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:40px;padding:8px 20px;cursor:pointer;font:inherit;transition:.25s}
-.chip.on,.chip:hover{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
-.num{font-size:44px;font-weight:800;color:var(--gold2);text-align:center}
-.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,var(--brass-bright),var(--brass));color:#061020;font:800 15px var(--head);border:1px solid transparent;border-radius:14px;padding:11px 22px;cursor:pointer;transition:transform .22s,box-shadow .22s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(205,168,106,.35)}
+.btn.o{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border-color:var(--border);color:var(--text)}
+.btn.sm{padding:5px 12px;font-size:13px;border-radius:10px}
+.hero,.page-hero{position:relative;text-align:center;padding:130px 0 56px}
+.hero .logo-big{width:112px;height:112px;object-fit:contain;padding:14px;border:1px solid var(--border);border-radius:26px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.1),rgba(6,12,22,.5));box-shadow:0 0 60px rgba(205,168,106,.22)}
+h1{font-size:clamp(28px,4.6vw,50px);line-height:1.45;font-weight:900;margin-block:18px 10px;background:linear-gradient(90deg,#fff,#e9d9b6 30%,#8fd6ff 62%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.page-hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
+.stats div{min-width:140px;padding:14px 20px;border:1px solid var(--border-sky);border-radius:18px;background:rgba(10,20,34,.6)}
+.stats b{display:block;font:700 30px var(--mono);color:var(--brass-bright)}
+.stats span{color:var(--muted);font-size:14px}
+section{padding:34px 0}
+.panel{position:relative;border:1px solid var(--border);border-radius:24px;padding:28px clamp(16px,3vw,34px);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.016));box-shadow:var(--shadow)}
+.panel:before{content:"";position:absolute;top:0;inset-inline:40px;height:1px;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
+h2{display:flex;align-items:center;gap:14px;font-size:clamp(19px,2.4vw,27px);font-weight:800;margin-bottom:24px}
+h2:before{content:"";width:4px;height:1.3em;border-radius:4px;background:var(--brass)}
+h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(205,168,106,.35),transparent)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.card{display:block;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(205,168,106,.6);box-shadow:var(--shadow)}
+.card .in{padding:18px}.card h3{font-size:17px;margin-bottom:4px}.card p{color:var(--muted);font-size:15px}
+.art{aspect-ratio:4/3;background:linear-gradient(160deg,#10233b,#071120 55%,#030710);display:grid;place-items:center;position:relative;overflow:hidden}
+.art>svg{height:86%;width:auto}
+.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.art.tall{aspect-ratio:3/4}
+.card:hover .art>img{transform:scale(1.06)}
+.play:after{content:"▶";position:absolute;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(4,9,17,.75);border:1px solid var(--brass);color:var(--brass-bright)}
+.videos{grid-template-columns:repeat(auto-fill,minmax(min(200px,45%),1fr))}
+.videos .art{aspect-ratio:16/10;border:1px solid var(--border);border-radius:14px}
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(200px,45%),1fr))}
+.gallery img{width:100%;height:170px;object-fit:cover;border-radius:14px;border:1px solid var(--border)}
+.links{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.links .btn{width:100%;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
+.chip{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);border-radius:40px;padding:7px 18px;font:inherit;transition:.22s}
+a.chip.on,a.chip:hover{background:var(--brass);color:#061020}
+.center{text-align:center}.more{text-align:center;margin-top:22px}
 .steps{counter-reset:s}
-.steps .card .in:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:800;margin-bottom:12px}
-.rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
-.rv.in-v{opacity:1;transform:none}
+.steps .card .in:before{counter-increment:s;content:"0" counter(s);display:inline-block;font:700 13px var(--mono);color:var(--brass-bright);border:1px solid var(--border);border-radius:8px;padding:2px 9px;margin-bottom:10px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.in-v{opacity:1;transform:none}
 form .f{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
 label{display:block;font-weight:700;font-size:14px}
-input,select,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
-.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+input,select,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid var(--border-sky);border-radius:12px;font:inherit;background:#071120;color:var(--text)}
+.box{border:1px solid var(--border);border-radius:20px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.016))}
 .full{grid-column:1/-1}
-.drop{border:2px dashed var(--gold);border-radius:12px;padding:18px;text-align:center}
-iframe{width:100%;height:340px;border:0;border-radius:16px}
-footer{background:#07132a;color:#cbd5e1;padding:48px 0 24px;font-size:15px}
-footer h4{color:#fff;margin-bottom:8px}
-footer a{display:block}
-.float{position:fixed;inset-inline-end:18px;bottom:18px;z-index:40;display:grid;gap:12px}
-.float a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3);color:#fff}
-.float .wa{background:#25d366;animation:pulse 2s infinite}
-.float .call{background:var(--blue)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
-table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
-th,td{border:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
-.scroll{overflow-x:auto}
-.note{background:#fff7e0;border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:20px;color:var(--text)}
-/* animated illustrations */
-.cab{animation:lift 6s ease-in-out infinite}
-.cw{animation:cw 6s ease-in-out infinite}
+.drop{border:2px dashed var(--brass);border-radius:14px;padding:16px;text-align:center}
+iframe{width:100%;height:340px;border:1px solid var(--border);border-radius:18px}
+footer{border-top:1px solid var(--border);background:rgba(3,7,15,.6);color:var(--muted);padding:40px 0 100px;margin-top:40px;font-size:15px}
+footer h4{color:var(--text);margin-bottom:8px}footer a{display:block}
+.float{position:fixed;inset-inline-end:16px;bottom:16px;z-index:40;display:grid;gap:12px}
+.float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--shadow);color:#fff}
+.float .wa{background:#25d366;animation:pulse 2s infinite}.float .call{background:var(--sky-deep)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#071120}th,td{border:1px solid var(--border);padding:8px;text-align:start;vertical-align:top}
+.scroll{overflow-x:auto}.note{background:rgba(205,168,106,.12);border:1px solid var(--brass);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+.cab{animation:lift 6s ease-in-out infinite}.cw{animation:cw 6s ease-in-out infinite}
 @keyframes lift{0%,10%{transform:translateY(0)}45%,60%{transform:translateY(-116px)}95%,100%{transform:translateY(0)}}
 @keyframes cw{0%,10%{transform:translateY(0)}45%,60%{transform:translateY(116px)}95%,100%{transform:translateY(0)}}
-.air{stroke-dasharray:14 12;animation:flow 1.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-52}}
-.fan{transform-origin:100px 60px;animation:spin 2s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.wave{animation:blink 2.4s ease-in-out infinite}
-.win{animation:blink 4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.15}}
-@media(max-width:940px){
+.air{stroke-dasharray:14 12;animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-52}}
+.fan{transform-origin:100px 60px;animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.wave{animation:blink 2.4s ease-in-out infinite}.win{animation:blink 4s ease-in-out infinite}@keyframes blink{50%{opacity:.15}}
+/* elevator door intro */
+.doors{position:fixed;inset:0;z-index:300;display:flex;pointer-events:none;direction:ltr}
+.doors i{width:50%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px),linear-gradient(160deg,#10233b,#071120 55%,#030710);box-shadow:inset 0 0 90px rgba(0,0,10,.65);animation:dl .9s .45s cubic-bezier(.65,0,.2,1) forwards}
+.doors i:first-child{border-right:2px solid var(--brass-bright)}
+.doors i+i{border-left:2px solid var(--brass-bright);animation-name:dr}
+@keyframes dl{to{transform:translateX(-101%)}}@keyframes dr{to{transform:translateX(101%)}}
+@media(max-width:1100px){
  #burger{display:block}
- nav{display:none;position:absolute;top:72px;inset-inline:0;background:var(--navy);flex-direction:column;padding:12px 4%}
+ nav{display:none;position:absolute;top:70px;inset-inline:0;background:#050a13;flex-direction:column;padding:12px 4%;border-bottom:1px solid var(--border)}
  nav.open{display:flex}
  .bar .lang{margin-inline-start:auto}
- .hg{grid-template-columns:1fr}
- .hero .art-lg{max-width:340px;width:100%;margin-inline:auto}
 }
-@media(max-width:480px){.bar .btn{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:520px){.bar .btn,.floor{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.doors{display:none}}
 </style>
 </head>
 <body>
+<div class="doors" aria-hidden="true"><i></i><i></i></div>
 <header id="hd"></header>
 <main id="app"></main>
 <footer id="ft"></footer>
@@ -124,29 +122,36 @@ const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 
 /* ===== البيانات الافتراضية (تُعدَّل من لوحة التحكم #admin) ===== */
 const B=(ar,en)=>({ar,en});
+const UP='https://smoulift.com/wp-content/uploads/';
+const YT=v=>`https://img.youtube.com/vi/${v}/hqdefault.jpg`;
+const PORTAL='https://portal.smougroup.com/';
+const LOGO=PORTAL+'logo.png';
 const DEFAULTS={
  company:{
-  name:B('سمو جروب','SMOU Group'),
-  phone:'0549919675', whatsapp:'971549919675', email:'',
-  address:B('أبوظبي، الإمارات العربية المتحدة','Abu Dhabi, United Arab Emirates'),
-  mapQuery:'Abu Dhabi, United Arab Emirates',
-  about:B('سمو جروب شركة إماراتية متخصصة في توريد وتركيب المصاعد وأنظمة التكييف وأنظمة السمارت هوم. نقدّم لك الحلول الثلاثة من جهة واحدة، من التصميم الهندسي حتى التشغيل والصيانة.',
-          'SMOU Group is a UAE company specialising in the supply and installation of elevators, air conditioning and smart home systems. One partner for all three, from engineering design to operation and maintenance.')
+  name:B('مجموعة سمو','SMOU Group'),
+  phone:'+97165370677', whatsapp:'971501035499', email:'info@smou.ae',
+  address:B('فروعنا: دبي · أبوظبي · العين · الشارقة','Branches: Dubai · Abu Dhabi · Al Ain · Sharjah'),
+  mapQuery:'SMOU Group elevators Sharjah UAE',
+  about:B('مجموعة سمو متخصصة في حلول المصاعد وأنظمة التكييف المتكاملة وأنظمة السمارت هوم. نغطي دورة حياة النظام كاملة: من التصميم الهندسي، إلى التركيب على أيدي فنيين معتمدين، ثم الصيانة الدورية.',
+          'SMOU Group specialises in elevators, air conditioning and smart home systems, covering the full life cycle: engineering design, installation by certified technicians, and periodic maintenance.')
  },
  services:{
   lifts:[
-   ['مصاعد الفلل والمنازل','Villa & Home Elevators','حلول مدمجة وأنيقة تناسب تصميم الفيلا.','Compact, elegant lifts that match your villa design.'],
-   ['المصاعد البانورامية والزجاجية','Panoramic & Glass Lifts','رؤية مفتوحة ولمسة معمارية مميزة.','Open views and a striking architectural feature.'],
+   ['مصاعد الفلل والمنازل','Villa & Home Elevators','حلول مدمجة وأنيقة تناسب تصميم الفيلا.','Compact, elegant lifts that match your villa design.',UP+'2025/08/Untitled-1_0033_%D8%AA%D9%85%D8%B4%D9%8A%D8%B7%D8%A9-%D8%AC%D8%A7%D9%86%D8%A8%D9%8A-300x300.jpg'],
+   ['المصاعد البانورامية والزجاجية','Panoramic & Glass Lifts','رؤية مفتوحة ولمسة معمارية مميزة.','Open views and a striking architectural feature.',UP+'2025/08/42f8e2a9-e2d8-4748-bf85-94b37bd56e08-300x300.jpg'],
    ['المصاعد الهيدروليكية','Hydraulic Elevators','مناسبة للارتفاعات المنخفضة والأحمال الثقيلة.','Suited to low-rise buildings and heavy loads.'],
-   ['مصاعد بدون غرفة ماكينة MRL','Machine-Room-Less (MRL)','توفير في المساحة واستهلاك الطاقة.','Saves space and energy.'],
-   ['مصاعد الركاب التجارية والمولات','Commercial Passenger Lifts','تحمّل الحركة الكثيفة بكفاءة.','Built for heavy daily traffic.'],
-   ['المصاعد عالية السرعة','High-Speed Elevators','للأبراج والمباني المرتفعة.','For towers and high-rise buildings.'],
+   ['مصاعد بدون غرفة ماكينة MRL','Machine-Room-Less (MRL)','توفير في المساحة واستهلاك الطاقة.','Saves space and energy.',UP+'2025/09/1025202313473965391c7ba7d71-276x300.png'],
+   ['مصاعد الركاب التجارية والمولات','Commercial Passenger Lifts','تحمّل الحركة الكثيفة بكفاءة.','Built for heavy daily traffic.',UP+'2025/09/%D9%85%D8%B5%D8%B9%D8%AF-%D9%85%D8%B9-%D8%B4%D8%B9%D8%A7%D8%B1-%D8%B3%D9%85%D9%88-300x300.jpg'],
+   ['المصاعد عالية السرعة','High-Speed Elevators','للأبراج والمباني المرتفعة.','For towers and high-rise buildings.',UP+'2025/08/Untitled-1_0001_9d377aaa-d75c-47af-82a2-9cc261a5461b-300x300.jpg'],
    ['مصاعد المستشفيات','Hospital Elevators','كبائن واسعة للأسرّة وحركة هادئة.','Bed-size cabins with a smooth ride.'],
-   ['مصاعد الخدمة والبضائع','Service & Goods Lifts','للمطاعم والمستودعات والمنشآت الصناعية.','For restaurants, warehouses and industry.']],
+   ['مصاعد الخدمة والبضائع','Service & Goods Lifts','للمطاعم والمستودعات والمنشآت الصناعية.','For restaurants, warehouses and industry.',UP+'2025/09/unnamed-1-300x300.jpg']],
   hvac:[
+   ['مكيفات الكاسيت','Cassette AC','توزيع هواء من السقف في أربعة اتجاهات.','Four-way ceiling air distribution.',UP+'2025/09/%D9%85%D9%83%D9%8A%D9%81-300x300.jpg'],
+   ['الأرضية والسقفية','Floor & Ceiling AC','للمساحات المفتوحة والمحلات.','For open areas and shops.',UP+'2025/09/download-7.jpg'],
+   ['المكيفات العمودية','Floor Standing AC','تبريد قوي للمجالس والقاعات.','Strong cooling for halls.',UP+'2025/09/download-5.jpg'],
    ['مكيفات سبليت','Split AC','للغرف والمساحات الصغيرة.','For rooms and small spaces.'],
-   ['سبليت مخفي (دكت)','Ducted Split AC','تبريد موزّع بشكل مخفي وأنيق.','Concealed, even air distribution.'],
-   ['وحدات الباكج','Package Units','للمباني التجارية والمساحات الكبيرة.','For commercial and large spaces.'],
+   ['سبليت مخفي (دكت)','Ducted Split AC','تبريد موزّع بشكل مخفي وأنيق.','Concealed, even air distribution.',UP+'2025/09/download-4.jpg'],
+   ['وحدات الباكج','Package Units','للمباني التجارية والمساحات الكبيرة.','For commercial and large spaces.',UP+'2025/09/download-6.jpg'],
    ['الهواء النقي والعوادم','Fresh Air & Exhaust','تهوية صحية وسحب للروائح والعوادم.','Healthy ventilation and exhaust removal.'],
    ['حساب الأحمال الحرارية','Heat Load Calculation','تحديد السعة الصحيحة قبل التوريد.','Correct sizing before supply.'],
    ['تصميم وتركيب مجاري الهواء','Ductwork','تصميم وتنفيذ شبكة دكت متوازنة.','Balanced duct design and installation.']],
@@ -158,11 +163,8 @@ const DEFAULTS={
    ['الصوت والترفيه','Audio & Entertainment','صوت موزّع في كل الغرف.','Multi-room audio.'],
    ['شاشات التحكم والتطبيق','Control Panels & App','كل الأنظمة في شاشة واحدة وعلى الهاتف، مع الأوامر الصوتية عند توفرها.','All systems on one panel and your phone, with voice control where supported.']]
  },
- projects:[
-  {cat:'lifts',ar:'مصعد فيلا',en:'Villa elevator',city:B('أبوظبي','Abu Dhabi'),desc:B('أضف تفاصيل المشروع الحقيقي من لوحة التحكم.','Add real project details from the dashboard.'),img:'',sample:true},
-  {cat:'hvac',ar:'تكييف مبنى تجاري',en:'Commercial HVAC',city:B('دبي','Dubai'),desc:B('أضف تفاصيل المشروع الحقيقي من لوحة التحكم.','Add real project details from the dashboard.'),img:'',sample:true},
-  {cat:'smart',ar:'منزل ذكي متكامل',en:'Full smart home',city:B('العين','Al Ain'),desc:B('أضف تفاصيل المشروع الحقيقي من لوحة التحكم.','Add real project details from the dashboard.'),img:'',sample:true}
- ],
+ projects:[['تسليم مصعد فضي','Silver lift handover','p9BaE-VRZC4'],['تسليم مصعد ذهبي','Golden lift handover','XKIc8uXNVrM'],['تسليم مصعد بانورامي','Panoramic lift handover','Ri9PMu1Fq_g'],['تسليم مصعد فضي','Silver lift handover','mGcFmvpou34'],['تسليم مصعد ذهبي','Golden lift handover','y9XEePcO0KE'],['تسليم مصعد بانورامي','Panoramic lift handover','Z92IuO8xnnI'],['تسليم مصعد فضي','Silver lift handover','KjSD46GHGsM'],['تسليم مصعد ذهبي','Golden lift handover','EZltLjmRW4c'],['تسليم مصعد بانورامي','Panoramic lift handover','l83LQiiHODg']].map(([ar,en,v])=>({cat:'lifts',ar,en,city:B('الإمارات','UAE'),desc:B('فيديو التسليم','Handover video'),img:YT(v),url:'https://youtu.be/'+v})),
+ videos:'9BEsfpL76oo bQVntm8ufDQ 2Giy14zgAh4 GUsBsB0RMNg aFpeqhYihaI 06ydexbfiO8 UaVcBxmhEgU xtykvzkiK1c Ko8YrdcOuzo I_IcPNiT6xo IemVAU4x5Do gblyDK320-A ijMzSRl9MPY F1LFXs1WtXk p8OessQHlpY AYvhNgK_TCY FySmZbUp8AU JzxerHccAQc AF7x-bPLcW0 UyE_DSXZLhk XmDjdtKAP0k QSDUlg6M28A oN_EUmEtCJ8 t4n1-lGvJF8 qxYZAfzs6PY xLdd_z435I4 pbQlGTHNZ_U jy27d1gqAYk 7NcUQd96fKo qNg3-8WtWqM 4kdo40engCw 8cD1ia4I6ss uZjAtjT65b4 ZPI1VFjIlM8 aqTbTJ2bEig v9hpsTnu9EU LZy8eI3fR3A D3Fml43U_rA dboECnkkSSc'.split(' '),
  testimonials:[]
 };
 
@@ -173,7 +175,7 @@ const store={
 };
 const embedded=JSON.parse(document.getElementById('site-data').textContent);
 const BASE=embedded||DEFAULTS;
-let data=store.get('smou_content')||JSON.parse(JSON.stringify(BASE));
+let data=store.get('smou_content_v2')||JSON.parse(JSON.stringify(BASE));
 let lang=store.get('smou_lang')||'ar';
 const t=(ar,en)=>lang==='ar'?ar:en;
 const L=o=>o?o[lang]||o.ar||o.en||'':'';
@@ -211,12 +213,12 @@ const ART={
   <rect x="86" y="140" width="28" height="42" rx="3"/>
   <g stroke="#8ec5f0" stroke-width="3" stroke-linecap="round"><path class="wave" d="M90 26q10-9 20 0"/><path class="wave" style="animation-delay:.4s" d="M80 16q20-18 40 0"/></g></svg>`
 };
-const art=(cat,img,alt)=>img?`<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy">`:ART[cat]||ART.lifts;
+const art=(cat,img,alt)=>img?`<img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`:ART[cat]||ART.lifts;
 
 /* ===== أجزاء الصفحات ===== */
 const quoteBtn=(c)=>`<a class="btn" href="#quote${c?'/'+c:''}">${t('اطلب عرض سعر','Request a Quote')}</a>`;
-const head=(title,sub,cat)=>`<div class="page-hero"><div class="wrap ${cat?'hg':''}"><div><h1>${title}</h1><p>${sub}</p>${cat?`<div class="row" style="margin-top:22px">${quoteBtn(cat)}<a class="btn o" href="${waLink()}" target="_blank" rel="noopener">${t('واتساب','WhatsApp')}</a></div>`:''}</div>${cat?`<div class="art art-lg">${ART[cat]}</div>`:''}</div></div>`;
-const sec=(title,body,cls='')=>`<section class="${cls}"><div class="wrap"><h2>${title}</h2>${body}</div></section>`;
+const head=(title,sub,cat)=>`<div class="page-hero"><div class="wrap"><h1>${title}</h1><p>${sub}</p>${cat?`<div class="row">${quoteBtn(cat)}<a class="btn o" href="${waLink()}" target="_blank" rel="noopener">${t('واتساب','WhatsApp')}</a></div>`:''}</div></div>`;
+const sec=(title,body)=>`<section><div class="wrap panel"><h2>${title}</h2>${body}</div></section>`;
 const simple=(items)=>`<div class="grid">${items.map(([a,b])=>`<div class="card rv"><div class="in"><h3>${a}</h3><p>${b}</p></div></div>`).join('')}</div>`;
 
 const mainCards=()=>`<div class="grid">${Object.keys(CATS).map(c=>`<a class="card rv" href="#${c}"><div class="art">${ART[c]}</div><div class="in"><h3>${L(CATS[c])}</h3><p>${L(INTRO[c])}</p><p style="color:#9a7726;font-weight:700;margin-top:10px">${t('اعرف أكثر','Learn more')}</p></div></a>`).join('')}</div>`;
@@ -229,8 +231,21 @@ const clients=()=>simple([
  [t('المستشفيات','Hospitals'),t('مصاعد أسرّة وتهوية مدروسة.','Bed lifts and engineered ventilation.')],
  [t('المباني الإدارية والصناعية','Offices & industry'),t('أتمتة وكفاءة في التشغيل.','Automation and operating efficiency.')]]);
 
-const projectCards=(list)=>list.length?`<div class="grid">${list.map(p=>`<article class="card rv"><div class="art">${p.sample?`<span class="tag">${t('نموذج توضيحي','Sample')}</span>`:''}${art(p.cat,p.img,t(p.ar,p.en))}</div><div class="in"><h3>${esc(t(p.ar,p.en))}</h3><p><b>${L(CATS[p.cat])}</b> · ${esc(L(p.city))}</p><p>${esc(L(p.desc))}</p></div></article>`).join('')}</div>`:`<p class="center">${t('لا توجد مشاريع في هذا القسم بعد.','No projects in this category yet.')}</p>`;
+const projectCards=(list)=>list.length?`<div class="grid">${list.map(p=>`<${p.url?`a href="${esc(p.url)}" target="_blank" rel="noopener"`:'article'} class="card rv"><div class="art ${p.url?'play':''}">${p.sample?`<span class="tag">${t('نموذج توضيحي','Sample')}</span>`:''}${art(p.cat,p.img,t(p.ar,p.en))}</div><div class="in"><h3>${esc(t(p.ar,p.en))}</h3><p><b>${L(CATS[p.cat])}</b> · ${esc(L(p.city))}</p><p>${esc(L(p.desc))}</p></div></${p.url?'a':'article'}>`).join('')}</div>`:`<p class="center">${t('لا توجد مشاريع في هذا القسم بعد.','No projects in this category yet.')}</p>`;
 
+const CABINS=[['silver','S',35,'الكبائن الفضية','Silver'],['gold','G',20,'الكبائن الذهبية','Golden'],['rosegold','R',18,'روزجولد','Rose gold'],['black','B',12,'الكبائن السوداء','Black'],['panoramic','P',6,'البانورامية','Panoramic']];
+const cabins=()=>`<div class="grid">${CABINS.map(([d,l,n,a,e])=>`<a class="card rv" href="https://${d}.smougroup.com/" target="_blank" rel="noopener"><div class="art tall"><img src="https://${d}.smougroup.com/${l}001.png" alt="${t(a,e)}" loading="lazy" referrerpolicy="no-referrer"></div><div class="in"><h3>${t(a,e)}</h3><p>${t(`${n} تصميم — افتح المعرض`,`${n} designs — open gallery`)}</p></div></a>`).join('')}</div><p class="more"><a class="btn o" href="https://italy.smougroup.com/" target="_blank" rel="noopener">${t('الديكورات الإيطالية','Italian decorations')}</a></p>`;
+const DOCS={lifts:[['Cabin Catalouge Fuji.pdf','كتالوج الفوجي','Fuji catalogue'],['cataluge- Italy.pdf','الكتالوج الإيطالي','Italian catalogue'],['doors.pdf','تصاميم الأبواب','Door designs'],['COP-LOP catalog.pdf','لوحات الطلبات COP / LOP','COP / LOP panels'],['Handrail.pdf','مقابض المصعد','Handrails'],['Marble- collection.pdf','مجموعة الرخام','Marble collection'],['Light.pdf','دليل الإضاءة','Lighting guide']],
+ hvac:[['ACGuide.pdf','معايير جودة التكييف','AC quality guide']],smart:[['smart home.pdf','دليل البيت الذكي','Smart home guide']],
+ company:[['https://online.pubhtml5.com/gruby/ofcy/','بروفايل الشركة','Company profile'],['التراخيص والاعتمادات - 2026.pdf','التراخيص والاعتمادات 2026','Licenses & approvals 2026'],['imp.pdf','أهم المشاريع','Major projects'],['ملف الاستدامة المؤسسي.pdf','ملف الاستدامة','Sustainability']]};
+const docs=k=>`<div class="links">${DOCS[k].map(([f,a,e])=>`<a class="btn o" href="${f.startsWith('http')?f:PORTAL+encodeURIComponent(f)}" target="_blank" rel="noopener">${t(a,e)}</a>`).join('')}</div>`;
+const reviews=n=>`<div class="grid videos">${(data.videos||[]).slice(0,n).map((v,i)=>`<a class="art play" href="https://youtu.be/${esc(v)}" target="_blank" rel="noopener" aria-label="${t('رأي عميل','Client review')} ${i+1}"><img src="${YT(esc(v))}" alt="" loading="lazy"></a>`).join('')}</div>`;
+const stats=()=>`<div class="stats">${[['14',t('سنة خبرة','years of experience')],['1300',t('عميل','clients')],['4',t('فروع في الإمارات','UAE branches')],[(data.videos||[]).length,t('فيديو رأي عميل','client video reviews')]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const BRANCHES=[['دبي','Dubai','8BQZmvxWvN9CycY26'],['أبوظبي','Abu Dhabi','BdN89H2ixf1sw1hz6'],['العين','Al Ain','6YnUf5W5Bn8LRvMN7'],['الشارقة','Sharjah','hS98r6hN2Bytv4Ex9']];
+const branches=()=>`<div class="links">${BRANCHES.map(([a,e,id])=>`<a class="btn o" href="https://maps.app.goo.gl/${id}" target="_blank" rel="noopener">${t('فرع '+a,e+' branch')}</a>`).join('')}</div>`;
+const SOCIAL=[['Instagram','https://www.instagram.com/smou.group/'],['Facebook','https://www.facebook.com/smoulift/'],['TikTok','https://www.tiktok.com/@smou.group'],['YouTube','https://www.youtube.com/@smou-group/featured'],['X','https://x.com/smou_group'],['LinkedIn','https://www.linkedin.com/in/smou-group-88a5ba18a/'],['Pinterest','https://www.pinterest.com/SMOUGROUP/']];
+const PHOTOS=['DSC01546.jpg','DSC01574.jpg','DSC01589.jpg','DSC01598.jpg','a5d2a5cd-42f5-4393-b459-ebd6d3f27dd0-scaled.jpg','ffb723cd-a727-40e4-8d4e-6ed410a9db2f-scaled.jpg'];
+const gallery=()=>`<div class="gallery">${PHOTOS.map(f=>`<img src="${UP}2025/09/${f}" alt="${t('من فعاليات مجموعة سمو','SMOU Group')}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>`;
 const why=()=>simple([
  [t('جهة واحدة لثلاثة أنظمة','One partner, three systems'),t('تنسيق أسهل ومسؤولية واضحة.','Easier coordination, clear responsibility.')],
  [t('وكيل Fuji Hi-Tech','Fuji Hi-Tech agent'),t('العلامة الأصلية لمصاعدنا.','The original brand behind our lifts.')],
@@ -241,30 +256,34 @@ const cta=()=>`<section class="dark"><div class="wrap center rv"><h2>${t('جاه
 
 /* ===== الصفحات ===== */
 const PAGES={
- home:()=>`<div class="hero"><div class="wrap hg"><div>
-   <h1>${t('حلول هندسية متكاملة<br><em>تحت سقف واحد</em>','Integrated engineering<br><em>under one roof</em>')}</h1>
-   <p>${t('مصاعد، تكييف، وأنظمة منازل ومبانٍ ذكية للمشاريع السكنية والتجارية والصناعية في الإمارات.','Elevators, air conditioning and smart building systems for residential, commercial and industrial projects in the UAE.')}</p>
-   <div class="row">${quoteBtn()}<a class="btn o" href="#services">${t('خدماتنا','Our services')}</a></div></div>
-   <div class="art art-lg">${ART.lifts}</div></div></div>
+ home:()=>`<div class="hero"><div class="wrap">
+   <img class="logo-big" src="${LOGO}" alt="SMOU Group">
+   <h1>${t('مجموعة سمو<br>مصاعد وتكييف ومنازل ذكية','SMOU Group<br>Elevators, HVAC and Smart Homes')}</h1>
+   <p>${t('توريد وتركيب وصيانة للمشاريع السكنية والتجارية والصناعية في الإمارات.','Supply, installation and maintenance for residential, commercial and industrial projects in the UAE.')}</p>
+   <div class="row">${quoteBtn()}<a class="btn o" href="#services">${t('خدماتنا','Our services')}</a></div>${stats()}</div></div>
   ${sec(t('خدماتنا الرئيسية','Our core services'),mainCards())}
-  ${sec(t('من نحن','About us'),`<p class="center rv" style="max-width:760px;margin:auto">${esc(L(data.company.about))}</p><p class="center" style="margin-top:22px"><a class="btn o" href="#about">${t('المزيد','More')}</a></p>`,'alt')}
+  ${sec(t('تصاميم الكبائن','Cabin designs'),cabins())}
+  ${sec(t('من نحن','About us'),`<p class="center rv" style="max-width:760px;margin:auto">${esc(L(data.company.about))}</p><p class="center" style="margin-top:22px"><a class="btn o" href="#about">${t('المزيد','More')}</a></p>`)}
   ${sec(t('لماذا سمو؟','Why SMOU?'),why())}
-  ${sec(t('المشاريع التي نخدمها','Who we serve'),clients(),'alt')}
-  ${sec(t('أحدث المشاريع','Latest projects'),projectCards(data.projects.slice(-3).reverse())+`<p class="center" style="margin-top:26px"><a class="btn" href="#projects">${t('كل المشاريع','All projects')}</a></p>`)}
-  ${data.testimonials.length?sec(t('آراء العملاء','Client feedback'),`<div class="grid">${data.testimonials.map(x=>`<div class="card rv"><div class="in"><p>${esc(x.text)}</p><h3 style="margin-top:12px">${esc(x.name)}</h3></div></div>`).join('')}</div>`,'alt'):''}
+  ${sec(t('المشاريع التي نخدمها','Who we serve'),clients())}
+  ${sec(t('أحدث المشاريع','Latest projects'),projectCards(data.projects.slice(0,3))+`<p class="center" style="margin-top:26px"><a class="btn" href="#projects">${t('كل المشاريع','All projects')}</a></p>`)}
+  ${sec(t('آراء العملاء بالفيديو','Client video reviews'),reviews(8)+`<p class="more"><a class="btn o" href="https://review.smougroup.com/" target="_blank" rel="noopener">${t('كل الآراء','All reviews')}</a></p>`)}
+  ${data.testimonials.length?sec(t('آراء مكتوبة','Written feedback'),`<div class="grid">${data.testimonials.map(x=>`<div class="card"><div class="in"><p>${esc(x.text)}</p><h3>${esc(x.name)}</h3></div></div>`).join('')}</div>`):''}
   ${cta()}`,
  lifts:()=>activity('lifts'), hvac:()=>activity('hvac'), smart:()=>activity('smart'),
  about:()=>head(t('من نحن','About us'),esc(L(data.company.about)))+
   sec(t('كيف نعمل','How we work'),`<div class="steps">${simple([[t('المعاينة','Site visit'),t('نزور الموقع ونفهم احتياجك.','We visit and understand your needs.')],[t('التصميم والعرض','Design & quote'),t('حل فني وعرض سعر واضح.','A technical solution and clear quote.')],[t('التوريد والتركيب','Supply & install'),t('تنفيذ حسب الجدول المتفق عليه.','Delivery to the agreed schedule.')],[t('التشغيل والصيانة','Run & maintain'),t('تسليم واختبار ثم متابعة.','Handover, testing and follow-up.')]])}</div>`)+
-  sec(t('مميزات التعامل معنا','Why work with us'),why(),'alt')+cta(),
+  sec(t('مميزات التعامل معنا','Why work with us'),why())+
+  sec(t('وثائق الشركة','Company documents'),docs('company'))+
+  sec(t('من داخل سمو','Inside SMOU'),gallery())+cta(),
  services:()=>head(t('خدماتنا','Our services'),t('كل ما يحتاجه مبناك من أنظمة.','Every system your building needs.'))+sec(t('الأقسام','Divisions'),mainCards())+
-  Object.keys(CATS).map((c,i)=>sec(L(CATS[c]),`<div class="chips">${data.services[c].map(s=>`<a class="chip" href="#${c}">${esc(t(s[0],s[1]))}</a>`).join('')}</div>`,i%2?'':'alt')).join('')+cta(),
+  Object.keys(CATS).map((c,i)=>sec(L(CATS[c]),`<div class="chips">${data.services[c].map(s=>`<a class="chip" href="#${c}">${esc(t(s[0],s[1]))}</a>`).join('')}</div>`,'')).join('')+cta(),
  projects:(f)=>head(t('مشاريعنا','Projects portfolio'),t('صنّف الأعمال حسب نوع الخدمة.','Filter our work by service.'))+
-  sec(t('الأعمال','Our work'),`<div class="chips">${['all',...Object.keys(CATS)].map(c=>`<a class="chip ${(f||'all')===c?'on':''}" href="#projects/${c}">${c==='all'?t('الكل','All'):L(CATS[c])}</a>`).join('')}</div>${projectCards(data.projects.filter(p=>!f||f==='all'||p.cat===f))}`)+cta(),
+  sec(t('الأعمال','Our work'),`<div class="chips">${['all',...Object.keys(CATS)].map(c=>`<a class="chip ${(f||'all')===c?'on':''}" href="#projects/${c}">${c==='all'?t('الكل','All'):L(CATS[c])}</a>`).join('')}</div>${projectCards(data.projects.filter(p=>!f||f==='all'||p.cat===f))}<p class="more"><a class="btn o" href="https://vedios.smougroup.com/" target="_blank" rel="noopener">${t('كل فيديوهات التسليم','All handover videos')}</a></p>`)+cta(),
  contact:()=>{const c=data.company;return head(t('تواصل معنا','Contact us'),t('يسعدنا الرد على استفسارك.','We are glad to answer your questions.'))+
-  `<section><div class="wrap grid"><div class="box rv"><h3>${L(c.name)}</h3><p>${esc(L(c.address))}</p><p>${t('الهاتف','Phone')}: <a href="${telLink()}"><bdi dir="ltr">${esc(c.phone)}</bdi></a></p>${c.email?`<p>${t('البريد','Email')}: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`:''}<p>${t('أيام العمل: من السبت إلى الخميس','Working days: Saturday to Thursday')}</p><div class="row" style="margin-top:18px"><a class="btn" href="${waLink()}" target="_blank" rel="noopener">${t('واتساب','WhatsApp')}</a>${quoteBtn()}</div></div>
+  `<section><div class="wrap grid"><div class="box rv"><h3>${L(c.name)}</h3><p>${esc(L(c.address))}</p><p>${t('الهاتف','Phone')}: <a href="${telLink()}"><bdi dir="ltr">${esc(c.phone)}</bdi></a></p>${c.email?`<p>${t('البريد','Email')}: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`:''}<div class="row" style="margin-top:18px"><a class="btn" href="${waLink()}" target="_blank" rel="noopener">${t('واتساب','WhatsApp')}</a>${quoteBtn()}</div></div>
   <form class="box rv" id="inq"><label>${t('الاسم','Name')}<input name="name" required></label><label>${t('رقم الهاتف','Phone')}<input name="phone" type="tel" required></label><label>${t('استفسارك','Your message')}<textarea name="notes" rows="3" required></textarea></label><br><button class="btn">${t('متابعة الإرسال عبر واتساب','Continue on WhatsApp')}</button><p id="inqok"></p></form></div>
-  <div class="wrap" style="margin-top:28px"><iframe title="map" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed"></iframe></div></section>`},
+  <div class="wrap" style="margin-top:28px">${branches()}<br><iframe title="map" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed"></iframe></div></section>`},
  quote:(pre)=>head(t('اطلب عرض سعر','Request a quote'),t('أرسل تفاصيل مشروعك في دقيقة.','Send your project details in a minute.'))+
   `<section><div class="wrap" style="max-width:820px"><form class="box" id="qf"><div class="f">
   <label>${t('الخدمة المطلوبة','Service')}<select name="service" required><option value="">${t('اختر…','Choose…')}</option>${Object.keys(CATS).map(c=>`<option value="${c}" ${pre===c?'selected':''}>${L(CATS[c])}</option>`).join('')}<option value="multi">${t('أكثر من خدمة','More than one')}</option></select></label>
@@ -281,14 +300,16 @@ const PAGES={
 function activity(c){
  return head(L(CATS[c]),L(INTRO[c]),c)+
  sec(t('الأنظمة والأنواع','Systems & types'),`<div class="grid">${data.services[c].map(s=>`<div class="card rv"><div class="art">${art(c,s[4],t(s[0],s[1]))}</div><div class="in"><h3>${esc(t(s[0],s[1]))}</h3><p>${esc(t(s[2],s[3]))}</p></div></div>`).join('')}</div>`)+
- sec(t('نطاق خدماتنا','What we do'),`<div class="chips">${SCOPE[c].map(x=>`<span class="chip">${L(x)}</span>`).join('')}</div>`,'alt')+
- sec(t('مشاريع ذات صلة','Related projects'),projectCards(data.projects.filter(p=>p.cat===c)))+cta();
+ sec(t('نطاق خدماتنا','What we do'),`<div class="chips">${SCOPE[c].map(x=>`<span class="chip">${L(x)}</span>`).join('')}</div>`)+
+ (c==='lifts'?sec(t('تصاميم الكبائن','Cabin designs'),cabins()):'')+
+ sec(t('الكتالوجات','Catalogues'),docs(c))+
+ sec(t('مشاريع ذات صلة','Related projects'),projectCards(data.projects.filter(p=>p.cat===c).slice(0,6)))+cta();
 }
 
 /* ===== لوحة التحكم (تجريبية: محلية في هذا المتصفح) ===== */
 const STATUS=['جديد','تم التواصل','عرض سعر','مكتمل','ملغي'];
 const getReq=()=>store.get('smou_requests')||[];
-function saveContent(){if(!store.set('smou_content',data))alert('مساحة التخزين ممتلئة — استخدم صوراً أصغر.')}
+function saveContent(){if(!store.set('smou_content_v2',data))alert('مساحة التخزين ممتلئة — استخدم صوراً أصغر.')}
 function adminPage(tab){
  const tabs={requests:'الطلبات والاستفسارات',customers:'العملاء',projects:'المشاريع',services:'الخدمات',testimonials:'آراء العملاء',company:'بيانات الشركة',publish:'الحفظ والنشر'};
  const reqs=getReq(); let body='';
@@ -301,7 +322,7 @@ function adminPage(tab){
   body=table(['الاسم','الهاتف','البريد','المدينة','عدد الطلبات'],[...m.values()].map(c=>`<tr><td>${esc(c.name)}</td><td><bdi dir="ltr">${esc(c.phone)}</bdi></td><td>${esc(c.email)}</td><td>${esc(c.city)}</td><td>${c.n}</td></tr>`))}
  if(tab==='projects') body=`<form class="box" id="pf"><input type="hidden" name="i"><div class="f">${input('ar','الاسم بالعربي','','required')}${input('en','الاسم بالإنجليزي','','required')}${catSel()}${input('cityar','المدينة بالعربي')}${input('cityen','المدينة بالإنجليزي')}<label>صورة المشروع<input type="file" name="img" accept="image/*"></label><label class="full">الوصف بالعربي<textarea name="dar"></textarea></label><label class="full">الوصف بالإنجليزي<textarea name="den"></textarea></label></div><br><button class="btn">حفظ المشروع</button></form><br>`+table(['المشروع','القسم',''],data.projects.map((p,i)=>`<tr><td>${esc(p.ar)}${p.sample?' (نموذج)':''}</td><td>${CATS[p.cat].ar}</td><td>${acts('projects',i)}</td></tr>`));
  if(tab==='services') body=`<form class="box" id="sf"><input type="hidden" name="i"><input type="hidden" name="oc"><div class="f">${catSel()}${input('a','الاسم بالعربي','','required')}${input('b','الاسم بالإنجليزي','','required')}${input('c','الوصف بالعربي')}${input('d','الوصف بالإنجليزي')}<label>صورة<input type="file" name="img" accept="image/*"></label></div><br><button class="btn">حفظ الخدمة</button></form><br>`+table(['القسم','الخدمة',''],Object.keys(CATS).flatMap(c=>data.services[c].map((s,i)=>`<tr><td>${CATS[c].ar}</td><td>${esc(s[0])}</td><td>${acts('services:'+c,i)}</td></tr>`)));
- if(tab==='testimonials') body=`<div class="note">أضف فقط آراء حقيقية وصلتك من عملاء ووافقوا على نشرها. القسم يختفي من الموقع إذا كان فارغاً.</div><form class="box" id="tf">${input('name','اسم العميل','','required')}<label>الرأي<textarea name="text" required></textarea></label><br><button class="btn">إضافة</button></form><br>`+table(['العميل','الرأي',''],data.testimonials.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${esc(x.text)}</td><td><button class="btn sm o" data-del="testimonials" data-i="${i}">حذف</button></td></tr>`));
+ if(tab==='testimonials') body=`<form class="box" id="vf"><label>روابط فيديوهات آراء العملاء (YouTube) — رابط في كل سطر<textarea name="v" rows="6" dir="ltr">${esc((data.videos||[]).map(v=>'https://youtu.be/'+v).join('\n'))}</textarea></label><br><button class="btn">حفظ الفيديوهات</button></form><br><div class="note">أضف فقط آراء حقيقية وصلتك من عملاء ووافقوا على نشرها. القسم يختفي من الموقع إذا كان فارغاً.</div><form class="box" id="tf">${input('name','اسم العميل','','required')}<label>الرأي<textarea name="text" required></textarea></label><br><button class="btn">إضافة</button></form><br>`+table(['العميل','الرأي',''],data.testimonials.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${esc(x.text)}</td><td><button class="btn sm o" data-del="testimonials" data-i="${i}">حذف</button></td></tr>`));
  if(tab==='company'){const c=data.company;body=`<form class="box" id="cf"><div class="f">${input('phone','رقم الاتصال',c.phone,'required')}${input('whatsapp','واتساب (بمفتاح الدولة بدون +)',c.whatsapp,'required')}${input('email','البريد',c.email)}${input('adar','العنوان بالعربي',c.address.ar)}${input('aden','العنوان بالإنجليزي',c.address.en)}${input('map','موقع الخريطة (عنوان أو إحداثيات)',c.mapQuery)}<label class="full">نبذة بالعربي<textarea name="abar" rows="3">${esc(c.about.ar)}</textarea></label><label class="full">نبذة بالإنجليزي<textarea name="aben" rows="3">${esc(c.about.en)}</textarea></label></div><br><button class="btn">حفظ</button></form>`}
  if(tab==='publish') body=`<div class="box"><p>التعديلات محفوظة في هذا المتصفح فقط. لنشرها للزوار: نزّل الملف المحدّث وارفعه على الاستضافة مكان القديم.</p><br><div class="row"><button class="btn" id="dl">تنزيل index.html المحدّث</button><button class="btn o" id="reset">التراجع عن تعديلات هذا المتصفح</button></div></div>`;
  return head('لوحة التحكم','إدارة المحتوى وطلبات الأسعار')+`<section dir="rtl"><div class="wrap"><div class="note">نسخة تجريبية بدون خادم: لا يوجد تسجيل دخول، ولا تظهر هنا إلا الطلبات المسجلة من هذا المتصفح. طلبات الزوار تصلك على واتساب.</div><div class="chips">${Object.entries(tabs).map(([k,v])=>`<a class="chip ${k===tab?'on':''}" href="#admin/${k}">${v}</a>`).join('')}</div>${body}</div></section>`;
@@ -320,18 +341,19 @@ function bindAdmin(){
   else{const c=k.split(':')[1],s=data.services[c][i],f=$('#sf').elements;const v={i,oc:c,cat:c,a:s[0],b:s[1],c:s[2],d:s[3]};for(const n in v)f[n].value=v[n];$('#sf').scrollIntoView()}});
  const on=(id,fn)=>{const f=$(id);if(f)f.onsubmit=async e=>{e.preventDefault();await fn(Object.fromEntries(new FormData(f)),f);saveContent();render()}};
  on('#pf',async v=>{const old=v.i!==''?data.projects[v.i]:null;const img=await readImg(v.img.size?v.img:null);
-  const p={cat:v.cat,ar:v.ar,en:v.en,city:B(v.cityar,v.cityen),desc:B(v.dar,v.den),img:img||old?.img||'',sample:false};
+  const p={url:old?.url||'',cat:v.cat,ar:v.ar,en:v.en,city:B(v.cityar,v.cityen),desc:B(v.dar,v.den),img:img||old?.img||'',sample:false};
   old?data.projects[v.i]=p:data.projects.push(p)});
  on('#sf',async v=>{const old=v.i!==''?data.services[v.oc][v.i]:null;const img=await readImg(v.img.size?v.img:null);
   const s=[v.a,v.b,v.c,v.d,img||old?.[4]||''];
   if(old&&v.oc===v.cat)data.services[v.cat][v.i]=s;else{if(old)data.services[v.oc].splice(v.i,1);data.services[v.cat].push(s)}});
+ on('#vf',v=>{data.videos=v.v.split(/\s+/).map(x=>(x.match(/(?:youtu\.be\/|v=|shorts\/|^)([\w-]{11})/)||[])[1]).filter(Boolean)});
  on('#tf',v=>{data.testimonials.push({name:v.name,text:v.text})});
  on('#cf',v=>{Object.assign(data.company,{phone:v.phone.trim(),whatsapp:v.whatsapp.replace(/\D/g,''),email:v.email.trim(),address:B(v.adar,v.aden),mapQuery:v.map,about:B(v.abar,v.aben)})});
  if($('#csv'))$('#csv').onclick=()=>{const cell=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
   download('requests.csv','\ufeff'+[['date','name','phone','email','service','type','city','notes','status'],...getReq().map(r=>[r.at,r.name,r.phone,r.email,r.service,r.type,r.city,r.notes,r.status])].map(r=>r.map(cell).join(',')).join('\n'),'text/csv')};
  if($('#dl'))$('#dl').onclick=()=>{const json=JSON.stringify(data).replace(/</g,'\\u003c');
   download('index.html',SOURCE.replace(/(<script id="site-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b),'text/html')};
- if($('#reset'))$('#reset').onclick=()=>{if(confirm('حذف تعديلات المحتوى المحفوظة في هذا المتصفح؟')){try{localStorage.removeItem('smou_content')}catch(e){}data=JSON.parse(JSON.stringify(BASE));render()}};
+ if($('#reset'))$('#reset').onclick=()=>{if(confirm('حذف تعديلات المحتوى المحفوظة في هذا المتصفح؟')){try{localStorage.removeItem('smou_content_v2')}catch(e){}data=JSON.parse(JSON.stringify(BASE));render()}};
 }
 
 /* ===== النماذج العامة ===== */
@@ -353,10 +375,10 @@ let io;
 function chrome(page){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  const c=data.company,links=[['home','الرئيسية','Home'],['lifts','المصاعد','Elevators'],['hvac','التكييف','HVAC'],['smart','السمارت هوم','Smart Home'],['services','خدماتنا','Services'],['projects','مشاريعنا','Projects'],['about','من نحن','About'],['contact','تواصل معنا','Contact']];
- $('#hd').innerHTML=`<div class="wrap bar"><a class="logo" href="#home"><b>SMOU</b> Group</a><nav id="nav">${links.map(([k,a,e])=>`<a href="#${k}" class="${k===page?'on':''}">${t(a,e)}</a>`).join('')}</nav><button class="ib lang" id="lg">${t('EN','عربي')}</button><a class="btn sm" href="#quote">${t('عرض سعر','Get quote')}</a><button class="ib" id="burger" aria-label="menu">☰</button></div>`;
+ $('#hd').innerHTML=`<div class="wrap bar"><a class="logo" href="#home"><img src="${LOGO}" alt="">SMOU</a><span class="floor">${({home:'G',lifts:'01',hvac:'02',smart:'03',services:'04',projects:'05',about:'06',contact:'07',quote:'PH'})[page]||'B1'}</span><nav id="nav">${links.map(([k,a,e])=>`<a href="#${k}" class="${k===page?'on':''}">${t(a,e)}</a>`).join('')}</nav><button class="ib lang" id="lg">${t('EN','عربي')}</button><a class="btn sm" href="#quote">${t('عرض سعر','Get quote')}</a><button class="ib" id="burger" aria-label="menu">☰</button></div>`;
  $('#lg').onclick=()=>{lang=lang==='ar'?'en':'ar';store.set('smou_lang',lang);render(true)};
  $('#burger').onclick=()=>$('#nav').classList.toggle('open');
- $('#ft').innerHTML=`<div class="wrap grid"><div><h4>${L(c.name)}</h4><p>${t('مصاعد · تكييف · منازل ذكية','Elevators · HVAC · Smart Home')}</p></div><div><h4>${t('روابط','Links')}</h4>${links.slice(1,5).map(([k,a,e])=>`<a href="#${k}">${t(a,e)}</a>`).join('')}</div><div><h4>${t('تواصل','Contact')}</h4><a href="${telLink()}"><bdi dir="ltr">${esc(c.phone)}</bdi></a><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp</a><p>${esc(L(c.address))}</p></div></div><p class="wrap center" style="margin-top:28px;opacity:.6">© ${new Date().getFullYear()} SMOU Group</p>`;
+ $('#ft').innerHTML=`<div class="wrap grid"><div><h4>${L(c.name)}</h4><p>${t('مصاعد · تكييف · منازل ذكية','Elevators · HVAC · Smart Home')}</p></div><div><h4>${t('روابط','Links')}</h4>${links.slice(1,5).map(([k,a,e])=>`<a href="#${k}">${t(a,e)}</a>`).join('')}</div><div><h4>${t('تواصل','Contact')}</h4><a href="${telLink()}"><bdi dir="ltr">${esc(c.phone)}</bdi></a><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp</a><p>${esc(L(c.address))}</p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div><div><h4>${t('تابعنا','Follow us')}</h4>${SOCIAL.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div><p class="wrap center" style="margin-top:28px;opacity:.6">© ${new Date().getFullYear()} SMOU Group</p>`;
  $('#fl').innerHTML=`<a class="wa" href="${waLink(t('مرحباً، أريد الاستفسار عن خدماتكم','Hello, I would like to ask about your services'))}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.6-2.4-1.500-3-3l1-1-1-2.500z" fill="#fff" stroke="none"/></svg></a><a class="call" href="${telLink()}" aria-label="${t('اتصال','Call')}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.200-2.200 1-.25 4 1.200 .6 1v3.300l-1 .75C10 21 3 14 3 4l1-1h3.300l1 .7 1.200 4-.25 1z"/></svg></a>`;
 }
 function render(keep){
@@ -372,6 +394,7 @@ function render(keep){
 addEventListener('hashchange',()=>render());
 addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>20),{passive:true});
 render();
+setTimeout(()=>$('.doors')?.remove(),1500);
 </script>
 </body>
 </html>
