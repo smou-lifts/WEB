@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سمو جروب | مصاعد · تكييف · منازل ذكية</title>
-<meta name="description" content="سمو جروب SMOU Group — توريد وتركيب وصيانة المصاعد وأنظمة التكييف وأنظمة المنازل والمباني الذكية في الإمارات.">
+<meta name="description" content="سمو جروب SMOU Group — توريد وتركيب وصيانة المصاعد وأنظمة التكييف وأنظمة المنازل والمباني الذكية في الإمارات والسعودية والكويت.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="https://portal.smougroup.com/logo.png">
 <style>
@@ -66,6 +66,7 @@ h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transpare
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
 .chip{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);border-radius:40px;padding:7px 18px;font:inherit;transition:.22s}
 a.chip.on,a.chip:hover{background:var(--brass);color:#061020}
+.country{margin:22px 0 12px;font-size:18px;color:var(--brass-bright)}.country:first-of-type{margin-top:0}.country .floor{display:inline-block}.country .floor:before{display:none}.bl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}.card .bl a{color:var(--sky);text-decoration:underline;text-underline-offset:4px}
 .center{text-align:center}.more{text-align:center;margin-top:22px}
 .steps{counter-reset:s}
 .steps .card .in:before{counter-increment:s;content:"0" counter(s);display:inline-block;font:700 13px var(--mono);color:var(--brass-bright);border:1px solid var(--border);border-radius:8px;padding:2px 9px;margin-bottom:10px}
@@ -130,7 +131,7 @@ const DEFAULTS={
  company:{
   name:B('مجموعة سمو','SMOU Group'),
   phone:'+97165370677', whatsapp:'971549919675', email:'info@smou.ae',
-  address:B('فروعنا: دبي · أبوظبي · العين · الشارقة','Branches: Dubai · Abu Dhabi · Al Ain · Sharjah'),
+  address:B('8 فروع في الإمارات والسعودية والكويت','8 branches in the UAE, Saudi Arabia and Kuwait'),
   mapQuery:'SMOU Group elevators Sharjah UAE',
   about:B('مجموعة سمو متخصصة في حلول المصاعد وأنظمة التكييف المتكاملة وأنظمة السمارت هوم. نغطي دورة حياة النظام كاملة: من التصميم الهندسي، إلى التركيب على أيدي فنيين معتمدين، ثم الصيانة الدورية.',
           'SMOU Group specialises in elevators, air conditioning and smart home systems, covering the full life cycle: engineering design, installation by certified technicians, and periodic maintenance.')
@@ -240,9 +241,22 @@ const DOCS={lifts:[['Cabin Catalouge Fuji.pdf','كتالوج الفوجي','Fuji
  company:[['https://online.pubhtml5.com/gruby/ofcy/','بروفايل الشركة','Company profile'],['التراخيص والاعتمادات - 2026.pdf','التراخيص والاعتمادات 2026','Licenses & approvals 2026'],['imp.pdf','أهم المشاريع','Major projects'],['ملف الاستدامة المؤسسي.pdf','ملف الاستدامة','Sustainability']]};
 const docs=k=>`<div class="links">${DOCS[k].map(([f,a,e])=>`<a class="btn o" href="${f.startsWith('http')?f:PORTAL+encodeURIComponent(f)}" target="_blank" rel="noopener">${t(a,e)}</a>`).join('')}</div>`;
 const reviews=n=>`<div class="grid videos">${(data.videos||[]).slice(0,n).map((v,i)=>`<a class="art play" href="https://youtu.be/${esc(v)}" target="_blank" rel="noopener" aria-label="${t('رأي عميل','Client review')} ${i+1}"><img src="${YT(esc(v))}" alt="" loading="lazy"></a>`).join('')}</div>`;
-const stats=()=>`<div class="stats">${[['14',t('سنة خبرة','years of experience')],['1300',t('عميل','clients')],['4',t('فروع في الإمارات','UAE branches')],[(data.videos||[]).length,t('فيديو رأي عميل','client video reviews')]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
-const BRANCHES=[['دبي','Dubai','8BQZmvxWvN9CycY26'],['أبوظبي','Abu Dhabi','BdN89H2ixf1sw1hz6'],['العين','Al Ain','6YnUf5W5Bn8LRvMN7'],['الشارقة','Sharjah','hS98r6hN2Bytv4Ex9']];
-const branches=()=>`<div class="links">${BRANCHES.map(([a,e,id])=>`<a class="btn o" href="https://maps.app.goo.gl/${id}" target="_blank" rel="noopener">${t('فرع '+a,e+' branch')}</a>`).join('')}</div>`;
+const stats=()=>`<div class="stats">${[['14',t('سنة خبرة','years of experience')],['1300',t('عميل','clients')],[String(BRANCHES.reduce((n,c)=>n+c[2].length,0)),t('فروع في 3 دول','branches in 3 countries')],[(data.videos||[]).length,t('فيديو رأي عميل','client video reviews')]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+const GM=id=>'https://maps.app.goo.gl/'+id, GQ=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+/* [الاسم، الاسم بالإنجليزي، العنوان، العنوان بالإنجليزي، رابط الخريطة، الهاتف] */
+const BRANCHES=[
+ ['الإمارات','United Arab Emirates',[
+  ['دبي','Dubai','النهدة 1، برج سهيل 1، مكتب 1405','Al Nahda 1, Suhail Tower 1, Office 1405',GM('8BQZmvxWvN9CycY26')],
+  ['أبوظبي','Abu Dhabi','كابيتال مول، مركز الصين','Capital Mall, China Center',GM('BdN89H2ixf1sw1hz6')],
+  ['العين','Al Ain','مبنى الشيخة سلامة بنت زايد، مكتب M204','Sheikha Salama bint Zayed Building, Office M204',GM('6YnUf5W5Bn8LRvMN7')],
+  ['الشارقة','Sharjah','المجاز 1، برج الرشيد 1، مكتب 502','Al Majaz 1, Al Rashid Tower 1, Office 502',GM('hS98r6hN2Bytv4Ex9')]]],
+ ['السعودية','Saudi Arabia',[
+  ['الرياض','Riyadh','حي الصحافة','Al Sahafah District',GQ('حي الصحافة، الرياض'),'+966564400098'],
+  ['الدمام','Dammam','شارع الظهران، مقابل مجمع الدمام بالز','Dhahran Street, opposite Dammam Palms complex',GQ('شارع الظهران، الدمام'),'+966540977973'],
+  ['الأحساء','Al Ahsa','شارع القطار','Al Qitar Street',GQ('شارع القطار، الأحساء'),'+966540977973']]],
+ ['الكويت','Kuwait',[
+  ['الكويت','Kuwait','نيو ضجيج، مجمع الوفرة، الطابق الأول','New Dajeej, Al Wafra Complex, First Floor',GQ('مجمع الوفرة، الضجيج، الكويت')]]]];
+const branches=()=>BRANCHES.map(([a,e,list])=>`<h3 class="country">${t(a,e)} <span class="floor">${list.length}</span></h3><div class="grid">${list.map(([n,ne,ad,ade,map,tel])=>`<div class="card rv"><div class="in"><h3>${t('فرع '+n,ne+' branch')}</h3><p>${t(ad,ade)}</p><p class="bl"><a href="${map}" target="_blank" rel="noopener">${t('الموقع على الخريطة','Open map')}</a>${tel?`<a href="tel:${tel}"><bdi dir="ltr">${tel}</bdi></a>`:''}</p></div></div>`).join('')}</div>`).join('');
 const SOCIAL=[['Instagram','https://www.instagram.com/smou.group/'],['Facebook','https://www.facebook.com/smoulift/'],['TikTok','https://www.tiktok.com/@smou.group'],['YouTube','https://www.youtube.com/@smou-group/featured'],['X','https://x.com/smou_group'],['LinkedIn','https://www.linkedin.com/in/smou-group-88a5ba18a/'],['Pinterest','https://www.pinterest.com/SMOUGROUP/']];
 const PHOTOS=['DSC01546.jpg','DSC01574.jpg','DSC01589.jpg','DSC01598.jpg','a5d2a5cd-42f5-4393-b459-ebd6d3f27dd0-scaled.jpg','ffb723cd-a727-40e4-8d4e-6ed410a9db2f-scaled.jpg'];
 const gallery=()=>`<div class="gallery">${PHOTOS.map(f=>`<img src="${UP}2025/09/${f}" alt="${t('من فعاليات مجموعة سمو','SMOU Group')}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>`;
@@ -259,7 +273,7 @@ const PAGES={
  home:()=>`<div class="hero"><div class="wrap">
    <img class="logo-big" src="${LOGO}" alt="SMOU Group">
    <h1>${t('مجموعة سمو<br>مصاعد وتكييف ومنازل ذكية','SMOU Group<br>Elevators, HVAC and Smart Homes')}</h1>
-   <p>${t('توريد وتركيب وصيانة للمشاريع السكنية والتجارية والصناعية في الإمارات.','Supply, installation and maintenance for residential, commercial and industrial projects in the UAE.')}</p>
+   <p>${t('توريد وتركيب وصيانة للمشاريع السكنية والتجارية والصناعية في الإمارات والسعودية والكويت.','Supply, installation and maintenance for residential, commercial and industrial projects in the UAE, Saudi Arabia and Kuwait.')}</p>
    <div class="row">${quoteBtn()}<a class="btn o" href="#services">${t('خدماتنا','Our services')}</a></div>${stats()}</div></div>
   ${sec(t('خدماتنا الرئيسية','Our core services'),mainCards())}
   ${sec(t('تصاميم الكبائن','Cabin designs'),cabins())}
@@ -269,6 +283,7 @@ const PAGES={
   ${sec(t('أحدث المشاريع','Latest projects'),projectCards(data.projects.slice(0,3))+`<p class="center" style="margin-top:26px"><a class="btn" href="#projects">${t('كل المشاريع','All projects')}</a></p>`)}
   ${sec(t('آراء العملاء بالفيديو','Client video reviews'),reviews(8)+`<p class="more"><a class="btn o" href="https://review.smougroup.com/" target="_blank" rel="noopener">${t('كل الآراء','All reviews')}</a></p>`)}
   ${data.testimonials.length?sec(t('آراء مكتوبة','Written feedback'),`<div class="grid">${data.testimonials.map(x=>`<div class="card"><div class="in"><p>${esc(x.text)}</p><h3>${esc(x.name)}</h3></div></div>`).join('')}</div>`):''}
+  ${sec(t('فروعنا','Our branches'),branches())}
   ${cta()}`,
  lifts:()=>activity('lifts'), hvac:()=>activity('hvac'), smart:()=>activity('smart'),
  about:()=>head(t('من نحن','About us'),esc(L(data.company.about)))+
@@ -282,8 +297,7 @@ const PAGES={
   sec(t('الأعمال','Our work'),`<div class="chips">${['all',...Object.keys(CATS)].map(c=>`<a class="chip ${(f||'all')===c?'on':''}" href="#projects/${c}">${c==='all'?t('الكل','All'):L(CATS[c])}</a>`).join('')}</div>${projectCards(data.projects.filter(p=>!f||f==='all'||p.cat===f))}<p class="more"><a class="btn o" href="https://vedios.smougroup.com/" target="_blank" rel="noopener">${t('كل فيديوهات التسليم','All handover videos')}</a></p>`)+cta(),
  contact:()=>{const c=data.company;return head(t('تواصل معنا','Contact us'),t('يسعدنا الرد على استفسارك.','We are glad to answer your questions.'))+
   `<section><div class="wrap grid"><div class="box rv"><h3>${L(c.name)}</h3><p>${esc(L(c.address))}</p><p>${t('الهاتف','Phone')}: <a href="${telLink()}"><bdi dir="ltr">${esc(c.phone)}</bdi></a></p>${c.email?`<p>${t('البريد','Email')}: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`:''}<div class="row" style="margin-top:18px"><a class="btn" href="${waLink()}" target="_blank" rel="noopener">${t('واتساب','WhatsApp')}</a>${quoteBtn()}</div></div>
-  <form class="box rv" id="inq"><label>${t('الاسم','Name')}<input name="name" required></label><label>${t('رقم الهاتف','Phone')}<input name="phone" type="tel" required></label><label>${t('استفسارك','Your message')}<textarea name="notes" rows="3" required></textarea></label><br><button class="btn">${t('متابعة الإرسال عبر واتساب','Continue on WhatsApp')}</button><p id="inqok"></p></form></div>
-  <div class="wrap" style="margin-top:28px">${branches()}<br><iframe title="map" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed"></iframe></div></section>`},
+  <form class="box rv" id="inq"><label>${t('الاسم','Name')}<input name="name" required></label><label>${t('رقم الهاتف','Phone')}<input name="phone" type="tel" required></label><label>${t('استفسارك','Your message')}<textarea name="notes" rows="3" required></textarea></label><br><button class="btn">${t('متابعة الإرسال عبر واتساب','Continue on WhatsApp')}</button><p id="inqok"></p></form></div></section>${sec(t('فروعنا','Our branches'),branches())}<section><div class="wrap"><iframe title="map" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed"></iframe></div></section>`},
  quote:(pre)=>head(t('اطلب عرض سعر','Request a quote'),t('أرسل تفاصيل مشروعك في دقيقة.','Send your project details in a minute.'))+
   `<section><div class="wrap" style="max-width:820px"><form class="box" id="qf"><div class="f">
   <label>${t('الخدمة المطلوبة','Service')}<select name="service" required><option value="">${t('اختر…','Choose…')}</option>${Object.keys(CATS).map(c=>`<option value="${c}" ${pre===c?'selected':''}>${L(CATS[c])}</option>`).join('')}<option value="multi">${t('أكثر من خدمة','More than one')}</option></select></label>
