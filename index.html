@@ -130,7 +130,7 @@ const LOGO=PORTAL+'logo.png';
 const DEFAULTS={
  company:{
   name:B('مجموعة سمو','SMOU Group'),
-  phone:'+97165370677', whatsapp:'971549919675', email:'info@smou.ae',
+  phone:'00971549919675', whatsapp:'971549919675', email:'info@smou.ae',
   address:B('8 فروع في الإمارات والسعودية والكويت','8 branches in the UAE, Saudi Arabia and Kuwait'),
   mapQuery:'SMOU Group elevators Sharjah UAE',
   about:B('مجموعة سمو متخصصة في حلول المصاعد وأنظمة التكييف المتكاملة وأنظمة السمارت هوم. نغطي دورة حياة النظام كاملة: من التصميم الهندسي، إلى التركيب على أيدي فنيين معتمدين، ثم الصيانة الدورية.',
@@ -184,7 +184,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const waLink=msg=>'https://wa.me/'+encodeURIComponent(data.company.whatsapp)+(msg?'?text='+encodeURIComponent(msg):'');
-const telLink=()=>'tel:'+data.company.phone.replace(/[^\d+]/g,'');
+const telLink=()=>'tel:'+data.company.phone.replace(/[^\d+]/g,'').replace(/^00/,'+');
 
 const CATS={lifts:B('المصاعد','Elevators'),hvac:B('التكييف','HVAC'),smart:B('المنازل الذكية','Smart Home')};
 const INTRO={
@@ -251,9 +251,9 @@ const BRANCHES=[
   ['العين','Al Ain','مبنى الشيخة سلامة بنت زايد، مكتب M204','Sheikha Salama bint Zayed Building, Office M204',GM('6YnUf5W5Bn8LRvMN7')],
   ['الشارقة','Sharjah','المجاز 1، برج الرشيد 1، مكتب 502','Al Majaz 1, Al Rashid Tower 1, Office 502',GM('hS98r6hN2Bytv4Ex9')]]],
  ['السعودية','Saudi Arabia',[
-  ['الرياض','Riyadh','حي الصحافة','Al Sahafah District',GQ('حي الصحافة، الرياض'),'+966564400098'],
-  ['الدمام','Dammam','شارع الظهران، مقابل مجمع الدمام بالز','Dhahran Street, opposite Dammam Palms complex',GQ('شارع الظهران، الدمام'),'+966540977973'],
-  ['الأحساء','Al Ahsa','شارع القطار','Al Qitar Street',GQ('شارع القطار، الأحساء'),'+966540977973']]],
+  ['الرياض','Riyadh','حي الصحافة','Al Sahafah District',GQ('حي الصحافة، الرياض')],
+  ['الدمام','Dammam','شارع الظهران، مقابل مجمع الدمام بالز','Dhahran Street, opposite Dammam Palms complex',GQ('شارع الظهران، الدمام')],
+  ['الأحساء','Al Ahsa','شارع القطار','Al Qitar Street',GQ('شارع القطار، الأحساء')]]],
  ['الكويت','Kuwait',[
   ['الكويت','Kuwait','نيو ضجيج، مجمع الوفرة، الطابق الأول','New Dajeej, Al Wafra Complex, First Floor',GQ('مجمع الوفرة، الضجيج، الكويت')]]]];
 const branches=()=>BRANCHES.map(([a,e,list])=>`<h3 class="country">${t(a,e)} <span class="floor">${list.length}</span></h3><div class="grid">${list.map(([n,ne,ad,ade,map,tel])=>`<div class="card rv"><div class="in"><h3>${t('فرع '+n,ne+' branch')}</h3><p>${t(ad,ade)}</p><p class="bl"><a href="${map}" target="_blank" rel="noopener">${t('الموقع على الخريطة','Open map')}</a>${tel?`<a href="tel:${tel}"><bdi dir="ltr">${tel}</bdi></a>`:''}</p></div></div>`).join('')}</div>`).join('');
